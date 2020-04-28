@@ -4,7 +4,7 @@
 Name: arpwatch
 Epoch: 14
 Version: 2.1a15
-Release: 42%{?dist}
+Release: 44%{?dist}
 Summary: Network monitoring tools for tracking IP addresses on a network
 Group: Applications/System
 License: BSD with advertising
@@ -40,6 +40,7 @@ Patch16: arpwatch-201301-ethcodes.patch
 Patch17: arpwatch-pie.patch
 Patch18: arpwatch-aarch64.patch
 Patch19: arpwatch-promisc.patch
+Patch20: arpwatch-ethernet-address-format.patch
 
 %description
 The arpwatch package contains arpwatch and arpsnmp.  Arpwatch and
@@ -72,6 +73,7 @@ network.
 %patch17 -p1 -b .pie
 %patch18 -p1 -b .aarch64
 %patch19 -p1 -b .promisc
+%patch20 -p1 -b .ethernet-address
 
 %build
 %configure
@@ -148,6 +150,9 @@ fi
 %attr(0644,-,arpwatch) %verify(not md5 size mtime) %config(noreplace) %{_vararpwatch}/ethercodes.dat
 
 %changelog
+* Tue Dec  3 2019 Jan Synáček <jsynacek@redhat.com> - 14:2.1a15-43
+- MAC addresses are not shown properly (#1778313)
+
 * Mon Mar  5 2018 Jan Synáček <jsynacek@redhat.com> - 14:2.1a15-42
 - make sure arpwatch starts after network devices are up (#1551431)
 
